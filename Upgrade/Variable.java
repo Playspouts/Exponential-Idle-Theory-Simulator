@@ -1,3 +1,5 @@
+package Upgrade;
+import BigNumber.LNS;
 
 public class Variable {
 
@@ -53,6 +55,10 @@ public class Variable {
 
         } else if(scalingType.equalsIgnoreCase("exponential")) {
             double a = Math.log10(valueScaling2) * level;
+
+            this.currentValue = a;
+        } else if(scalingType.equalsIgnoreCase("linear")) {
+            double a = Math.log10(valueScaling2*level + valueScaling1);
 
             this.currentValue = a;
         }

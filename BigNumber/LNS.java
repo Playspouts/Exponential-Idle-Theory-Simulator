@@ -1,4 +1,4 @@
-package Calculator;
+package BigNumber;
 
 /**
  * A class dealing with logarithmic number system (LNS) and their operations.
