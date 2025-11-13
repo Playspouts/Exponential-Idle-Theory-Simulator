@@ -1,6 +1,6 @@
-package Strategy;
+package strategy;
 
-import Theory.Weierstrass;
+import theory.Weierstrass;
 
 public class Optimizer {
 

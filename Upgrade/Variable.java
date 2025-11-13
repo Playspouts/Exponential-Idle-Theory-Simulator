@@ -1,26 +1,29 @@
-package Upgrade;
-import BigNumber.LNS;
+package upgrade;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+import bignumber.LNS;
 
 public class Variable {
 
     public String name;
     public int level;
-    public double startingCost;
-    public double costScaling1;
-    public double costScaling2;
+    public BigDecimal startingCost;
+    public BigDecimal costScaling1;
+    public BigDecimal costScaling2;
     public String costCurrency;
-    public double nextCost;
+    public BigDecimal nextCost;
 
-    public double startingValue;
-    public double valueScaling1;
-    public double valueScaling2;
-    public double valueScaling3;
+    public BigDecimal startingValue;
+    public BigDecimal valueScaling1;
+    public BigDecimal valueScaling2;
+    public BigDecimal valueScaling3;
     public String scalingType;
-    public double currentValue;
+    public BigDecimal currentValue;
 
     public boolean isActive;
 
-    public double cumulativeCost;
+    public BigDecimal cumulativeCost;
 
 
     /**Increments level and update variables.
@@ -42,42 +45,32 @@ public class Variable {
     }
 
     public void updateValueFromLevel() {
-        if(scalingType.equalsIgnoreCase("piecewise")) {
-            double a = valueScaling2;
-            double b = level % valueScaling2;
+        if(this.scalingType.equalsIgnoreCase("piecewise")) {
+            BigDecimal bd = new BigDecimal(this.level).remainder(this.valueScaling2).add(new BigDecimal(10));
+            int b = new BigDecimal(this.level).divide(this.valueScaling2).setScale(0, RoundingMode.DOWN).intValue();
+            bd = this.valueScaling1.pow(b).multiply(bd);
+            bd = bd.subtract(this.valueScaling2).add(this.valueScaling3);
+            this.currentValue = bd;
 
-            double c = Math.log10(valueScaling1) * (Math.floor(level / valueScaling2));
-            double d = -valueScaling2 + valueScaling3;
-            double f= LNS.add(Math.log10(a), Math.log10(b)) + c;
-            double g = LNS.subtract(f, Math.log10(Math.abs(d)));
-
-            this.currentValue = g;
-
-        } else if(scalingType.equalsIgnoreCase("exponential")) {
-            double a = Math.log10(valueScaling2) * level;
-
-            this.currentValue = a;
-        } else if(scalingType.equalsIgnoreCase("linear")) {
-            double a = Math.log10(valueScaling2*level + valueScaling1);
-
-            this.currentValue = a;
+        } else if(this.scalingType.equalsIgnoreCase("exponential")) {
+            this.currentValue = this.valueScaling2.pow(this.level).multiply(this.valueScaling1);
+        } else if(this.scalingType.equalsIgnoreCase("linear")) {
+            this.currentValue = this.valueScaling2.multiply(new BigDecimal(this.level)).add(this.valueScaling1);
         }
     }
 
     public void updateCostFromLevel() {
-        if(startingCost < Math.log10(0.001)) {
-            if(level == 0) {
-                this.nextCost = Math.log10(0.000001);
+        if(this.startingCost.compareTo(BigDecimal.ZERO) == 0) {
+            if(this.level == 0) {
+                this.nextCost = BigDecimal.ZERO;
             } else {
-                this.nextCost = costScaling1 + (level - 1) *(costScaling2 * Math.log10(2));
+                this.nextCost = this.costScaling2.pow(this.level - 1).multiply(this.costScaling1);
             }
         } else {
-            this.nextCost = costScaling1 + level *(costScaling2 * Math.log10(2));
+            this.nextCost = this.costScaling2.pow(this.level).multiply(this.costScaling1);
         }
     }
-
-   
-    }
+}
 
 
 

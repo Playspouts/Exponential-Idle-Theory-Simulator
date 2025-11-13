@@ -1,10 +1,12 @@
-package Theory;
+package theory;
+import bignumber.LNS;
+
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import BigNumber.LNS;
-import Upgrade.Milestone;
-import Upgrade.Variable;
+import upgrade.Milestone;
+import upgrade.Variable;
 
 public class Weierstrass {
 
@@ -12,29 +14,29 @@ public class Weierstrass {
     public HashMap<String, Variable> variables = new HashMap<>();
     public HashMap<String, Milestone> milestones = new HashMap<>();
 
-    public double rho = 0; public double rhodot = 0;
-    public double rhodotdot = 0; public double rhodotdotdot = 0;
+    public BigDecimal rho = BigDecimal.ZERO; public BigDecimal rhodot = BigDecimal.ZERO;
+    public BigDecimal rhodotdot = BigDecimal.ZERO; public BigDecimal rhodotdotdot = BigDecimal.ZERO;
 
-    public double tau = 0; public double taudot = 0;
-    public double taudotdot = 0; public double taudotdotdot = 0;
+    public BigDecimal tau = BigDecimal.ZERO; public BigDecimal taudot = BigDecimal.ZERO;
+    public BigDecimal taudotdot = BigDecimal.ZERO; public BigDecimal taudotdotdot = BigDecimal.ZERO;
 
-    public double maxTau = 0;
+    public BigDecimal maxTau = BigDecimal.ZERO;
 
-    public double pubMulti = 0; public double totalPubMulti = 0;
-    public double pubMarkRho = 0; public double pubMarkTau = 0;
+    public BigDecimal pubMulti = BigDecimal.ZERO; public BigDecimal totalPubMulti = BigDecimal.ONE;
+    public BigDecimal pubMarkRho = BigDecimal.ZERO; public BigDecimal pubMarkTau = BigDecimal.ZERO;
 
-    public double elapsedTime = 0; 
+    public BigDecimal elapsedTime = BigDecimal.ZERO; 
 
     //Values specific to this theory (Weierstrass)
     public double[] milestoneUnlockRhos = new double[]
     {10, 25, 40, 55, 70, 100, 140, 200};
-    public double q = 0; public double qdot = 0;
-    public double qdotdot = 0; public double qdotdotdot = 0;
-    public double chi = 0;
-    public double sn = 0;
+    public BigDecimal q = BigDecimal.ZERO; public BigDecimal qdot = BigDecimal.ZERO;
+    public BigDecimal qdotdot = BigDecimal.ZERO; public BigDecimal qdotdotdot = BigDecimal.ZERO;
+    public BigDecimal chi = BigDecimal.ZERO;
+    public BigDecimal sn = BigDecimal.ZERO;
 
     //Misc values
-    public static double AD_BONUS = Math.log10(1.5);
+    public static BigDecimal AD_BONUS = new BigDecimal(1.5);
 
     public Weierstrass() {
         initVariables();
@@ -54,19 +56,19 @@ public class Weierstrass {
         Variable q1 = new Variable();
         q1.name = "q1";
         q1.level = 0;
-        q1.startingCost = Math.log10(0.000001);
-        q1.costScaling1 = Math.log10(10);
-        q1.costScaling2 = 3.38/4.0;
+        q1.startingCost = BigDecimal.ZERO;
+        q1.costScaling1 = new BigDecimal(Math.pow(2, 3.38/4.0));
+        q1.costScaling2 = new BigDecimal(10);
         q1.costCurrency = "rho";
-        q1.nextCost = Math.log10(0.000001);
+        q1.nextCost = BigDecimal.ZERO;
 
-        q1.startingValue = Math.log10(0.000001);
-        q1.valueScaling1 = (2);
-        q1.valueScaling2 = (10);
-        q1.valueScaling3 = (0);
+        q1.startingValue = BigDecimal.ZERO;
+        q1.valueScaling1 = new BigDecimal(2);
+        q1.valueScaling2 = new BigDecimal(10);
+        q1.valueScaling3 = BigDecimal.ZERO;
         q1.scalingType = "piecewise";
 
-        q1.cumulativeCost = Math.log10(0.000001);
+        q1.cumulativeCost = BigDecimal.ZERO;
 
         variables.put("q1", q1);
 
@@ -76,19 +78,19 @@ public class Weierstrass {
         Variable q2 = new Variable();
         q2.name = "q2";
         q2.level = 0;
-        q2.startingCost = Math.log10(1000);
-        q2.costScaling1 = Math.log10(1000);
-        q2.costScaling2 = 3.38*3.0;
+        q2.startingCost = new BigDecimal(1000);
+        q2.costScaling1 = new BigDecimal(1000);
+        q2.costScaling2 = new BigDecimal(Math.pow(2, 3.38*3.0));
         q2.costCurrency = "rho";
-        q2.nextCost = Math.log10(0.000001);
+        q2.nextCost = BigDecimal.ZERO;
 
-        q2.startingValue = Math.log10(1);
-        q2.valueScaling1 = (1);
-        q2.valueScaling2 = (2);
-        q2.valueScaling3 = (0);
+        q2.startingValue = BigDecimal.ONE;
+        q2.valueScaling1 = BigDecimal.ONE;
+        q2.valueScaling2 = new BigDecimal(2);
+        q2.valueScaling3 = BigDecimal.ZERO;
         q2.scalingType = "exponential";
 
-        q2.cumulativeCost = Math.log10(0.000001);
+        q2.cumulativeCost = BigDecimal.ZERO;
 
         variables.put("q2", q2);
 
@@ -98,19 +100,19 @@ public class Weierstrass {
         Variable n = new Variable();
         n.name = "n";
         n.level = 0;
-        n.startingCost = Math.log10(20);
-        n.costScaling1 = Math.log10(20);
-        n.costScaling2 = 3.38;
+        n.startingCost = new BigDecimal(20);
+        n.costScaling1 = new BigDecimal(20);
+        n.costScaling2 = new BigDecimal(Math.pow(2, 3.38));
         n.costCurrency = "rho";
-        n.nextCost = Math.log10(0.000001);
+        n.nextCost = BigDecimal.ZERO;
 
-        n.startingValue = Math.log10(0.00001);
-        n.valueScaling1 = (0);
-        n.valueScaling2 = (1);
-        n.valueScaling3 = (0);
+        n.startingValue = BigDecimal.ZERO;
+        n.valueScaling1 = BigDecimal.ZERO;
+        n.valueScaling2 = BigDecimal.ONE;
+        n.valueScaling3 = BigDecimal.ZERO;
         n.scalingType = "linear";
 
-        n.cumulativeCost = Math.log10(0.000001);
+        n.cumulativeCost = BigDecimal.ZERO;
 
         variables.put("n", n);
 
@@ -120,19 +122,19 @@ public class Weierstrass {
         Variable c1 = new Variable();
         c1.name = "c1";
         c1.level = 0;
-        c1.startingCost = Math.log10(50);
-        c1.costScaling1 = Math.log10(50);
-        c1.costScaling2 = 3.38/1.5;
+        c1.startingCost = new BigDecimal(50);
+        c1.costScaling1 = new BigDecimal(50);
+        c1.costScaling2 = new BigDecimal(Math.pow(2, 3.38/1.5));
         c1.costCurrency = "rho";
-        c1.nextCost = Math.log10(0.000001);
+        c1.nextCost = BigDecimal.ZERO;
 
-        c1.startingValue = Math.log10(1);
-        c1.valueScaling1 = (2);
-        c1.valueScaling2 = (50);
-        c1.valueScaling3 = (1);
+        c1.startingValue = BigDecimal.ONE;
+        c1.valueScaling1 = new BigDecimal(2);
+        c1.valueScaling2 = new BigDecimal(50);
+        c1.valueScaling3 = BigDecimal.ONE;
         c1.scalingType = "piecewise";
 
-        c1.cumulativeCost = Math.log10(0.000001);
+        c1.cumulativeCost = BigDecimal.ZERO;
 
         variables.put("c1", c1);
 
@@ -142,19 +144,19 @@ public class Weierstrass {
         Variable c2 = new Variable();
         c2.name = "c2";
         c2.level = 0;
-        c2.startingCost = Math.log10(Math.pow(10, 10));
-        c2.costScaling1 = Math.log10(Math.pow(10, 10));
-        c2.costScaling2 = 3.38*10;
+        c2.startingCost = new BigDecimal(Math.pow(10, 10));
+        c2.costScaling1 = new BigDecimal(Math.pow(10, 10));
+        c2.costScaling2 = new BigDecimal(Math.pow(2, 3.38*10));
         c2.costCurrency = "rho";
-        c2.nextCost = Math.log10(0.000001);
+        c2.nextCost = BigDecimal.ZERO;
 
-        c2.startingValue = Math.log10(1);
-        c2.valueScaling1 = (1);
-        c2.valueScaling2 = (2);
-        c2.valueScaling3 = (0);
+        c2.startingValue = BigDecimal.ONE;
+        c2.valueScaling1 = BigDecimal.ONE;
+        c2.valueScaling2 = new BigDecimal(2);
+        c2.valueScaling3 = BigDecimal.ZERO;
         c2.scalingType = "exponential";
 
-        c2.cumulativeCost = Math.log10(0.000001);
+        c2.cumulativeCost = BigDecimal.ZERO;
 
         c2.update();
 
@@ -223,31 +225,25 @@ public class Weierstrass {
     /**Calculates fixed local values between each upgrade buys. */
     protected void calculateFixedLocalValues() {
         //numerator of chi term
-        double a = variables.get("c1").currentValue + 
-                    variables.get("n").currentValue;
+        BigDecimal a = this.variables.get("c1").currentValue.multiply( 
+                    this.variables.get("n").currentValue);
         //denominator of chi term
-        double b = Math.log10(Math.pow(3, milestones.get("chiUpgrade").currentLevel));
-        double c = variables.get("n").currentValue - b;
-        double d = variables.get("c1").currentValue;
-        d = LNS.add(d, c);
-        d = a - d;
-        d = d + Math.log10(Math.PI);
-        d = LNS.add(d, Math.log10(1));
-        this.chi = d;
-
+        BigDecimal b = this.variables.get("n").currentValue.divide(
+            new BigDecimal(3).pow(this.milestones.get("chiUpgrade").currentLevel)).add(
+                this.variables.get("c1").currentValue);
+       
+        this.chi = a.divide(b).multiply(new BigDecimal(Math.PI)).add(BigDecimal.ONE);
+      
         //sn term
-        b = 0;
+        a = BigDecimal.ONE;
         for(int k = 1; k < variables.get("n").level + 1; k++) {
-            a = 2 * (this.chi - Math.log10(k) - Math.log10(Math.PI));
-            a = LNS.subtract(Math.log10(1), a);
-            b += a;
+            a = a.multiply(this.chi.divide(new BigDecimal(k*Math.PI)).pow(2).multiply(
+                new BigDecimal(-1)).add(BigDecimal.ONE));
         }
-        b = b + this.chi;
-        this.sn = b;
+        a = a.multiply(this.chi);
+        this.sn = a;
 
         //qdot term
-        this.qdot = this.sn - Math.sin(Math.pow(10,chi));
-        this.qdotdot = Math.log10(0.000001);
-        this.qdotdotdot = Math.log10(0.0000001);
+        this.qdot = this.sn.divide(new BigDecimal(Math.sin(this.chi.doubleValue())));
     }
 }

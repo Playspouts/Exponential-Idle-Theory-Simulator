@@ -1,5 +1,9 @@
-import BigNumber.BigNumber;
-import Theory.Weierstrass;
+
+import java.math.BigDecimal;
+
+import bignumber.BigNumber;
+import theory.Weierstrass;
+
 
 public class Main {
 
@@ -7,10 +11,12 @@ public class Main {
 
         Weierstrass ws = new Weierstrass();
         
+        
 
-        BigNumber bn = new BigNumber("4.5e6");
+        BigDecimal
 
         bn.display();
+        bn.display("LNS");
 
 
 
